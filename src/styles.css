@@ -1,0 +1,622 @@
+:root {
+  color-scheme: dark;
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+  --bg: #07111f;
+  --bg-panel: rgba(11, 24, 41, 0.84);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #eff6ff;
+  --muted: #b4c5dd;
+  --teal: #2dd4bf;
+  --gold: #f59e0b;
+  --rose: #fb7185;
+  --sky: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(251, 113, 133, 0.18), transparent 30%),
+    linear-gradient(145deg, #081220 0%, #0b1730 48%, #140e1f 100%);
+  color: var(--text);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
+  pointer-events: none;
+}
+
+.shell {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 18px 0 28px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.9fr);
+  gap: 20px;
+}
+
+.main-column,
+.sidebar {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.hero-copy,
+.panel,
+.spotlight,
+.metric-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.36);
+}
+
+.hero-copy,
+.spotlight,
+.panel {
+  padding: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--sky);
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+  line-height: 1.03;
+  max-width: 16ch;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: clamp(1.05rem, 1.35vw, 1.45rem);
+  margin-bottom: 0;
+}
+
+.hero-text,
+.metric-card p,
+.insight-grid p,
+.spotlight-detail,
+.loading {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.42;
+}
+
+.spotlight {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.2), transparent 60%),
+    rgba(11, 24, 41, 0.88);
+}
+
+.spotlight-value {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.spotlight-status {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+}
+
+.is-advantage {
+  background: rgba(245, 158, 11, 0.16);
+  color: #ffd580;
+}
+
+.is-classical {
+  background: rgba(96, 165, 250, 0.16);
+  color: #b7d7ff;
+}
+
+.controls {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+}
+
+.slider-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.metrics--sidebar {
+  grid-template-columns: 1fr;
+}
+
+.metric-card {
+  padding: 16px;
+}
+
+.metric-card h3 {
+  font-size: clamp(1.45rem, 1.8vw, 2rem);
+  margin-bottom: 8px;
+}
+
+.metric-card--gold {
+  background:
+    linear-gradient(180deg, rgba(245, 158, 11, 0.12), transparent 55%),
+    var(--bg-panel);
+}
+
+.metric-card--teal {
+  background:
+    linear-gradient(180deg, rgba(45, 212, 191, 0.12), transparent 55%),
+    var(--bg-panel);
+}
+
+.metric-card--rose {
+  background:
+    linear-gradient(180deg, rgba(251, 113, 133, 0.12), transparent 55%),
+    var(--bg-panel);
+}
+
+.chart-panel {
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.legend {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.legend-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.legend-chip {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal), var(--gold), var(--rose));
+  flex: none;
+}
+
+.legend-chip--solid {
+  background: currentColor;
+}
+
+.chart {
+  width: 100%;
+  overflow: visible;
+}
+
+.chart--interactive {
+  cursor: pointer;
+}
+
+.chart-description {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  max-width: 64ch;
+}
+
+.chart-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+
+.filter-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.filter-pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.filter-pill.is-active {
+  background: rgba(96, 165, 250, 0.15);
+  color: var(--text);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+.advantage-band {
+  fill: rgba(245, 158, 11, 0.12);
+}
+
+.axis-line,
+.tick-line {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+}
+
+.subtle-guide {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+}
+
+.limit-line {
+  stroke: rgba(245, 158, 11, 0.9);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 8;
+}
+
+.tick-label {
+  fill: var(--muted);
+  font-size: 10px;
+}
+
+.curve-shadow {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.4);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.curve-line {
+  fill: none;
+  stroke: url(#curveGradient);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.observable-line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.active-dot {
+  fill: white;
+  stroke: var(--gold);
+  stroke-width: 4;
+}
+
+.active-dot--observable {
+  fill: #07111f;
+  stroke-width: 3;
+}
+
+.curve-node-hit {
+  fill: rgba(255, 255, 255, 0.001);
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1;
+}
+
+.curve-node-hit:hover {
+  fill: rgba(245, 158, 11, 0.2);
+  stroke: rgba(245, 158, 11, 0.9);
+}
+
+.shell--detail {
+  width: min(1280px, calc(100vw - 32px));
+}
+
+.detail-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.detail-header-actions {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+}
+
+.back-button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+  gap: 20px;
+}
+
+.detail-math,
+.detail-notes {
+  align-content: start;
+}
+
+.detail-math-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.detail-metric {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.detail-metric strong {
+  font-size: 1.28rem;
+}
+
+.detail-metric-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.detail-formula {
+  display: grid;
+  gap: 8px;
+}
+
+.detail-formula p {
+  margin-bottom: 0;
+}
+
+.circuit-diagram,
+.bloch-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.circuit-wire,
+.circuit-link {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 3;
+}
+
+.circuit-target-line {
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 2.5;
+}
+
+.circuit-gate {
+  fill: rgba(96, 165, 250, 0.14);
+  stroke: rgba(96, 165, 250, 0.85);
+  stroke-width: 2;
+}
+
+.accent-gate {
+  fill: rgba(45, 212, 191, 0.16);
+  stroke: rgba(45, 212, 191, 0.9);
+}
+
+.circuit-control,
+.circuit-target {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 2.2;
+}
+
+.circuit-control {
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: none;
+}
+
+.circuit-label,
+.circuit-end-note {
+  fill: var(--muted);
+  font-size: 14px;
+}
+
+.circuit-gate-text {
+  fill: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.circuit-gate-subtext {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.bloch-ring,
+.bloch-ring-secondary {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1.5;
+}
+
+.bloch-axis {
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.5;
+}
+
+.bloch-vector {
+  stroke: #2dd4bf;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.bloch-bob-z {
+  stroke: #fb7185;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.bloch-bob-x {
+  stroke: #ff9f1c;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.bloch-point {
+  fill: #f59e0b;
+  stroke: white;
+  stroke-width: 3;
+}
+
+.bloch-mixed-point {
+  fill: #cbd5e1;
+  stroke: white;
+  stroke-width: 2.5;
+}
+
+.bloch-label,
+.bloch-caption,
+.bloch-caption-subtle {
+  fill: var(--muted);
+}
+
+.bloch-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.x-axis {
+  fill: #ff9f1c;
+}
+
+.z-axis {
+  fill: #fb7185;
+}
+
+.bloch-caption {
+  font-size: 14px;
+}
+
+.bloch-caption-subtle {
+  font-size: 12px;
+}
+
+.insights {
+  display: grid;
+  gap: 12px;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.insight-grid--sidebar {
+  grid-template-columns: 1fr;
+}
+
+code {
+  font-family: "SF Mono", "Roboto Mono", monospace;
+  color: #ffd580;
+}
+
+.loading {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 960px) {
+  .dashboard-grid,
+  .detail-grid,
+  .controls,
+  .metrics,
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-header {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-header-actions {
+    justify-items: start;
+  }
+
+  .detail-math-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-header {
+    flex-direction: column;
+  }
+}
